@@ -1,0 +1,539 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "e2e0a05b6adc850b98e9ee7cd80be839",
+    "entities": [
+      {
+        "tableName": "cached_activities",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`fullname` TEXT NOT NULL, `username_lower` TEXT NOT NULL, `id` TEXT NOT NULL, `kind` TEXT NOT NULL, `author` TEXT NOT NULL, `subreddit` TEXT NOT NULL, `title` TEXT, `body` TEXT NOT NULL, `url` TEXT, `permalink` TEXT NOT NULL, `score` INTEGER NOT NULL, `num_comments` INTEGER, `created_utc_seconds` INTEGER NOT NULL, `link_id` TEXT, `parent_id` TEXT, `is_nsfw` INTEGER NOT NULL, `is_media` INTEGER NOT NULL, `thumbnail_url` TEXT, `visibility_status` TEXT NOT NULL, `sources_csv` TEXT NOT NULL, `cached_at_epoch_millis` INTEGER NOT NULL, PRIMARY KEY(`fullname`))",
+        "fields": [
+          {
+            "fieldPath": "fullname",
+            "columnName": "fullname",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usernameLower",
+            "columnName": "username_lower",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "author",
+            "columnName": "author",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subreddit",
+            "columnName": "subreddit",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "body",
+            "columnName": "body",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "url",
+            "columnName": "url",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "permalink",
+            "columnName": "permalink",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "score",
+            "columnName": "score",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numComments",
+            "columnName": "num_comments",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "createdUtcSeconds",
+            "columnName": "created_utc_seconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "linkId",
+            "columnName": "link_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "parentId",
+            "columnName": "parent_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isNsfw",
+            "columnName": "is_nsfw",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isMedia",
+            "columnName": "is_media",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "thumbnailUrl",
+            "columnName": "thumbnail_url",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "visibilityStatus",
+            "columnName": "visibility_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourcesCsv",
+            "columnName": "sources_csv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cachedAtEpochMillis",
+            "columnName": "cached_at_epoch_millis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "fullname"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cached_activities_username_lower",
+            "unique": false,
+            "columnNames": [
+              "username_lower"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_activities_username_lower` ON `${TABLE_NAME}` (`username_lower`)"
+          },
+          {
+            "name": "index_cached_activities_cached_at_epoch_millis",
+            "unique": false,
+            "columnNames": [
+              "cached_at_epoch_millis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_activities_cached_at_epoch_millis` ON `${TABLE_NAME}` (`cached_at_epoch_millis`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "cached_profiles",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`username_lower` TEXT NOT NULL, `username` TEXT NOT NULL, `status` TEXT NOT NULL, `created_utc_seconds` INTEGER, `link_karma` INTEGER, `comment_karma` INTEGER, `icon_url` TEXT, `is_verified_live` INTEGER NOT NULL, `live_probe_http_code` INTEGER, `total_retrieved_items` INTEGER NOT NULL, `live_visible_count` INTEGER NOT NULL, `hidden_from_profile_count` INTEGER NOT NULL, `archived_deleted_count` INTEGER NOT NULL, `live_unverified_count` INTEGER NOT NULL, `source_health_json` TEXT NOT NULL, `next_cursor_json` TEXT NOT NULL, `fetched_at_epoch_millis` INTEGER NOT NULL, PRIMARY KEY(`username_lower`))",
+        "fields": [
+          {
+            "fieldPath": "usernameLower",
+            "columnName": "username_lower",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "username",
+            "columnName": "username",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdUtcSeconds",
+            "columnName": "created_utc_seconds",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "linkKarma",
+            "columnName": "link_karma",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "commentKarma",
+            "columnName": "comment_karma",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "iconUrl",
+            "columnName": "icon_url",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isVerifiedLive",
+            "columnName": "is_verified_live",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "liveProbeHttpCode",
+            "columnName": "live_probe_http_code",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "totalRetrievedItems",
+            "columnName": "total_retrieved_items",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "liveVisibleCount",
+            "columnName": "live_visible_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hiddenFromProfileCount",
+            "columnName": "hidden_from_profile_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "archivedDeletedCount",
+            "columnName": "archived_deleted_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "liveUnverifiedCount",
+            "columnName": "live_unverified_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceHealthJson",
+            "columnName": "source_health_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextCursorJson",
+            "columnName": "next_cursor_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fetchedAtEpochMillis",
+            "columnName": "fetched_at_epoch_millis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "username_lower"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cached_profiles_fetched_at_epoch_millis",
+            "unique": false,
+            "columnNames": [
+              "fetched_at_epoch_millis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_profiles_fetched_at_epoch_millis` ON `${TABLE_NAME}` (`fetched_at_epoch_millis`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "recent_searches",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`username_lower` TEXT NOT NULL, `username` TEXT NOT NULL, `status` TEXT NOT NULL, `searched_at_epoch_millis` INTEGER NOT NULL, PRIMARY KEY(`username_lower`))",
+        "fields": [
+          {
+            "fieldPath": "usernameLower",
+            "columnName": "username_lower",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "username",
+            "columnName": "username",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "searchedAtEpochMillis",
+            "columnName": "searched_at_epoch_millis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "username_lower"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_recent_searches_searched_at_epoch_millis",
+            "unique": false,
+            "columnNames": [
+              "searched_at_epoch_millis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_recent_searches_searched_at_epoch_millis` ON `${TABLE_NAME}` (`searched_at_epoch_millis`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "bookmarked_profiles",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`username_lower` TEXT NOT NULL, `username` TEXT NOT NULL, `status` TEXT NOT NULL, `bookmarked_at_epoch_millis` INTEGER NOT NULL, PRIMARY KEY(`username_lower`))",
+        "fields": [
+          {
+            "fieldPath": "usernameLower",
+            "columnName": "username_lower",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "username",
+            "columnName": "username",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bookmarkedAtEpochMillis",
+            "columnName": "bookmarked_at_epoch_millis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "username_lower"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_bookmarked_profiles_bookmarked_at_epoch_millis",
+            "unique": false,
+            "columnNames": [
+              "bookmarked_at_epoch_millis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_bookmarked_profiles_bookmarked_at_epoch_millis` ON `${TABLE_NAME}` (`bookmarked_at_epoch_millis`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "bookmarked_items",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`fullname` TEXT NOT NULL, `id` TEXT NOT NULL, `kind` TEXT NOT NULL, `author` TEXT NOT NULL, `subreddit` TEXT NOT NULL, `title` TEXT, `body` TEXT NOT NULL, `url` TEXT, `permalink` TEXT NOT NULL, `score` INTEGER NOT NULL, `num_comments` INTEGER, `created_utc_seconds` INTEGER NOT NULL, `link_id` TEXT, `parent_id` TEXT, `is_nsfw` INTEGER NOT NULL, `is_media` INTEGER NOT NULL, `thumbnail_url` TEXT, `visibility_status` TEXT NOT NULL, `sources_csv` TEXT NOT NULL, `bookmarked_at_epoch_millis` INTEGER NOT NULL, PRIMARY KEY(`fullname`))",
+        "fields": [
+          {
+            "fieldPath": "fullname",
+            "columnName": "fullname",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "author",
+            "columnName": "author",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subreddit",
+            "columnName": "subreddit",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "body",
+            "columnName": "body",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "url",
+            "columnName": "url",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "permalink",
+            "columnName": "permalink",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "score",
+            "columnName": "score",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numComments",
+            "columnName": "num_comments",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "createdUtcSeconds",
+            "columnName": "created_utc_seconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "linkId",
+            "columnName": "link_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "parentId",
+            "columnName": "parent_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isNsfw",
+            "columnName": "is_nsfw",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isMedia",
+            "columnName": "is_media",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "thumbnailUrl",
+            "columnName": "thumbnail_url",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "visibilityStatus",
+            "columnName": "visibility_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourcesCsv",
+            "columnName": "sources_csv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bookmarkedAtEpochMillis",
+            "columnName": "bookmarked_at_epoch_millis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "fullname"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_bookmarked_items_bookmarked_at_epoch_millis",
+            "unique": false,
+            "columnNames": [
+              "bookmarked_at_epoch_millis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_bookmarked_items_bookmarked_at_epoch_millis` ON `${TABLE_NAME}` (`bookmarked_at_epoch_millis`)"
+          }
+        ],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e2e0a05b6adc850b98e9ee7cd80be839')"
+    ]
+  }
+}

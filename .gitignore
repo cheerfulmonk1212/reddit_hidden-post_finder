@@ -1,0 +1,47 @@
+# Gradle, Kotlin & Android Studio
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+build/
+**/build/
+captures/
+**/captures/
+.externalNativeBuild/
+**/.externalNativeBuild/
+.cxx/
+**/.cxx/
+*.iml
+.idea/
+**/.idea/
+.vscode/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Signing secrets, credentials & local machine config
+local.properties
+**/local.properties
+keystore/
+**/keystore/
+*.jks
+*.keystore
+*.p12
+*.pepk
+*.pem
+*.key
+.env
+.env.*
+
+# Compiled Android binaries (distribute via GitHub Releases / CI artifacts)
+dist/*.apk
+dist/*.aab
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local build prompt / scratch specs
+NEON_ANDROID_APP_PROMPT.md

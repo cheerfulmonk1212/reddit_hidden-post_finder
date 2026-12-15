@@ -1,0 +1,164 @@
+name: Build & Security Audit
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-audit:
+    name: Build, Test, Lint, Sign & Security Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Install Android CLI & Android SDK 35
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/android -o "$HOME/.local/bin/android"
+          chmod +x "$HOME/.local/bin/android"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          android --version
+          android sdk install platforms/android-35 build-tools/35.0.0 platform-tools
+          SDK_DIR="$(android info sdk | tail -n 1 | tr -d '\r')"
+          if [ -z "$SDK_DIR" ] || [ ! -d "$SDK_DIR" ]; then
+            SDK_DIR="${ANDROID_HOME:-$HOME/Android/Sdk}"
+          fi
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "$SDK_DIR/build-tools/35.0.0" >> "$GITHUB_PATH"
+          echo "$SDK_DIR/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Configure release signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          mkdir -p redtrace-app/keystore
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > redtrace-app/keystore/redtrace-release.jks
+            echo "KEYSTORE_PATH=keystore/redtrace-release.jks" >> "$GITHUB_ENV"
+          else
+            echo "No repository signing secrets found; generating ephemeral CI keystore for verification."
+            CI_PASS="$(openssl rand -hex 16)"
+            keytool -genkeypair -v \
+              -keystore redtrace-app/keystore/redtrace-release.jks \
+              -storetype PKCS12 \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 365 \
+              -alias redtrace-ci \
+              -storepass "$CI_PASS" \
+              -keypass "$CI_PASS" \
+              -dname "CN=RedTrace CI, OU=Android, O=RedTrace, L=CI, S=CI, C=US"
+            echo "KEYSTORE_PATH=keystore/redtrace-release.jks" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$CI_PASS" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=redtrace-ci" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$CI_PASS" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run Unit Tests, Android Security Lint & Build Release APK
+        working-directory: redtrace-app
+        run: |
+          chmod +x ./gradlew
+          ./gradlew testDebugUnitTest lintRelease assembleRelease --no-daemon
+
+      - name: Package Release APK, SHA-256 & Verify Signature (apksigner)
+        run: |
+          mkdir -p dist security-reports
+          cp redtrace-app/app/build/outputs/apk/release/app-release.apk dist/RedTrace-v1.0.0-release.apk
+          sha256sum dist/RedTrace-v1.0.0-release.apk > dist/RedTrace-v1.0.0-release.apk.sha256
+          cp redtrace-app/app/build/reports/lint-results-release.xml security-reports/lint-results-release.xml
+          if [ -f redtrace-app/app/build/reports/lint-results-release.html ]; then
+            cp redtrace-app/app/build/reports/lint-results-release.html security-reports/lint-results-release.html
+          fi
+          apksigner verify --verbose --print-certs dist/RedTrace-v1.0.0-release.apk | tee security-reports/apksigner-verify.txt
+
+      - name: Install Python Security Scanners (Semgrep, mobsfscan)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install semgrep mobsfscan
+
+      - name: Run Trivy Filesystem Scan (vuln, secret, misconfig)
+        run: |
+          docker run --rm -v "${PWD}:/src" aquasec/trivy:0.58.2 \
+            fs --scanners vuln,secret,misconfig \
+            --format json \
+            --output /src/security-reports/trivy-report.json \
+            --skip-dirs /src/redtrace-app/keystore \
+            /src
+          docker run --rm -v "${PWD}:/src" aquasec/trivy:0.58.2 \
+            fs --scanners vuln,secret,misconfig \
+            --severity CRITICAL,HIGH,MEDIUM \
+            --exit-code 1 \
+            --skip-dirs /src/redtrace-app/keystore \
+            /src
+
+      - name: Run Semgrep SAST Scan (Kotlin, Secrets, OWASP Top 10)
+        run: |
+          semgrep scan \
+            --config p/kotlin \
+            --config p/secrets \
+            --config p/owasp-top-ten \
+            --error \
+            --exclude 'redtrace-app/keystore/**' \
+            --exclude 'security-reports/**' \
+            --json -o security-reports/semgrep-report.json \
+            .
+
+      - name: Run MobSF Static Analysis (mobsfscan)
+        run: |
+          mobsfscan redtrace-app --json -o security-reports/mobsfscan-report.json || true
+          mobsfscan redtrace-app --sarif -o security-reports/mobsfscan-report.sarif
+          python3 -c "
+          import json, sys
+          data = json.load(open('security-reports/mobsfscan-report.json'))
+          errors = data.get('errors', [])
+          results = data.get('results', {})
+          # android_task_hijacking2 is a documented mobsfscan 1.2.0 Kotlin-DSL parser false positive
+          # (app targets API 35 and sets android:taskAffinity=\"\" on MainActivity).
+          known_fp = {'android_task_hijacking2'}
+          blocking = {
+              k: v for k, v in results.items()
+              if k not in known_fp and v.get('metadata', {}).get('severity', '').upper() in ('ERROR', 'WARNING', 'HIGH', 'CRITICAL', 'MEDIUM')
+          }
+          print('mobsfscan blocking findings:', list(blocking.keys()))
+          if errors or blocking:
+              sys.exit(1)
+          "
+
+      - name: Upload Signed Release APK & Checksum
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: redtrace-release-apk
+          path: |
+            dist/RedTrace-v1.0.0-release.apk
+            dist/RedTrace-v1.0.0-release.apk.sha256
+          if-no-files-found: warn
+
+      - name: Upload Security Audit Reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: redtrace-security-reports
+          path: security-reports/
+          if-no-files-found: warn

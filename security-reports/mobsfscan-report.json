@@ -1,0 +1,648 @@
+{
+  "errors": [],
+  "mobsfscan_version": "1.2.0",
+  "results": {
+    "android_certificate_pinning": {
+      "metadata": {
+        "cwe": "CWE-295: Improper Certificate Validation",
+        "description": "This app does not use a TLS/SSL certificate or public key pinning in code to detect or prevent MITM attacks in secure communication channel. Please verify if pinning is enabled in `network_security_config.xml`.",
+        "masvs": "MSTG-NETWORK-4",
+        "owasp-mobile": "M3: Insecure Communication",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05g-Testing-Network-Communication.md#testing-custom-certificate-stores-and-certificate-pinning-mstg-network-4",
+        "severity": "INFO"
+      }
+    },
+    "android_certificate_transparency": {
+      "metadata": {
+        "cwe": "CWE-295: Improper Certificate Validation",
+        "description": "This app does not enforce TLS Certificate Transparency that helps to detect SSL certificates that have been mistakenly issued by a certificate authority or maliciously acquired from an otherwise unimpeachable certificate authority.",
+        "masvs": "MSTG-NETWORK-4",
+        "owasp-mobile": "M3: Insecure Communication",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05g-Testing-Network-Communication.md#testing-custom-certificate-stores-and-certificate-pinning-mstg-network-4",
+        "severity": "INFO"
+      }
+    },
+    "android_detect_tapjacking": {
+      "metadata": {
+        "cwe": "CWE-200: Information Exposure",
+        "description": "This app does not have capabilities to prevent tapjacking attacks. An attacker can hijack the user's taps and tricks him into performing some critical operations that he did not intend to.",
+        "masvs": "MSTG-PLATFORM-9",
+        "owasp-mobile": "M1: Improper Platform Usage",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05h-Testing-Platform-Interaction.md#testing-for-overlay-attacks-mstg-platform-9",
+        "severity": "INFO"
+      }
+    },
+    "android_manifest_debugging_enabled": {
+      "files": [
+        {
+          "file_path": "/src/redtrace-app/app/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "android:debuggable=true"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "android:debuggable=true"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/intermediates/packaged_manifests/debug/processDebugManifestForPackage/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "android:debuggable=true"
+        }
+      ],
+      "metadata": {
+        "cwe": "cwe-489",
+        "description": "Debugging was enabled on the app which makes it easier for reverse engineers to hook a debugger to it. This allows dumping a stack trace and accessing debugging helper classes.",
+        "masvs": "code-2",
+        "owasp-mobile": "m10",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05i-Testing-Code-Quality-and-Build-Settings.md#testing-whether-the-app-is-debuggable-mstg-code-2",
+        "severity": "ERROR"
+      }
+    },
+    "android_manifest_insecure_minsdk_warning": {
+      "files": [
+        {
+          "file_path": "/src/redtrace-app/app/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "android:minSdkVersion<29"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "android:minSdkVersion<29"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "android:minSdkVersion<29"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "android:minSdkVersion<29"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/intermediates/packaged_manifests/debug/processDebugManifestForPackage/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "android:minSdkVersion<29"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/intermediates/packaged_manifests/release/processReleaseManifestForPackage/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "android:minSdkVersion<29"
+        }
+      ],
+      "metadata": {
+        "cwe": "cwe-1104",
+        "description": "App supports Android version 8.0, API Level: 26. This application can be installed on an older version of android that has multiple unfixed vulnerabilities. Support an Android version >= 10, API 29 to receive reasonable security updates.",
+        "masvs": "platform-1",
+        "owasp-mobile": "m1",
+        "reference": "https://github.com/OWASP/owasp-mastg/blob/master/Document/0x05a-Platform-Overview.md",
+        "severity": "WARNING"
+      }
+    },
+    "android_prevent_screenshot": {
+      "metadata": {
+        "cwe": "CWE-200: Information Exposure",
+        "description": "This app does not have capabilities to prevent against Screenshots from Recent Task History/ Now On Tap etc.",
+        "masvs": "MSTG-STORAGE-9",
+        "owasp-mobile": "M2: Insecure Data Storage",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05d-Testing-Data-Storage.md#finding-sensitive-information-in-auto-generated-screenshots-mstg-storage-9",
+        "severity": "INFO"
+      }
+    },
+    "android_root_detection": {
+      "metadata": {
+        "cwe": "CWE-919: Weaknesses in Mobile Applications",
+        "description": "This app does not have root detection capabilities. Running a sensitive application on a rooted device questions the device integrity and affects users data.",
+        "masvs": "MSTG-RESILIENCE-1",
+        "owasp-mobile": "M8: Code Tampering",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05j-Testing-Resiliency-Against-Reverse-Engineering.md#testing-root-detection-mstg-resilience-1",
+        "severity": "INFO"
+      }
+    },
+    "android_safetynet": {
+      "metadata": {
+        "cwe": "CWE-353: Missing Support for Integrity Check",
+        "description": "This app does not uses SafetyNet Attestation API that provides cryptographically-signed attestation, assessing the device's integrity. This check helps to ensure that the servers are interacting with the genuine app running on a genuine Android device.",
+        "masvs": "MSTG-RESILIENCE-1",
+        "owasp-mobile": "M8: Code Tampering",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05j-Testing-Resiliency-Against-Reverse-Engineering.md#testing-root-detection-mstg-resilience-1",
+        "severity": "INFO"
+      }
+    },
+    "android_safetynet_api": {
+      "metadata": {
+        "cwe": "CWE-353: Missing Support for Integrity Check",
+        "description": "This app does not uses SafetyNet Attestation API that provides cryptographically-signed attestation, assessing the device's integrity. This check helps to ensure that the servers are interacting with the genuine app running on a genuine Android device. ",
+        "masvs": "MSTG-RESILIENCE-1",
+        "owasp-mobile": "M8: Code Tampering",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05j-Testing-Resiliency-Against-Reverse-Engineering.md#testing-root-detection-mstg-resilience-1",
+        "severity": "INFO"
+      }
+    },
+    "android_ssl_pinning": {
+      "metadata": {
+        "cwe": "CWE-295: Improper Certificate Validation",
+        "description": "This app does not use TLS/SSL certificate or public key pinning to detect or prevent MITM attacks in secure communication channel.",
+        "masvs": "MSTG-NETWORK-4",
+        "owasp-mobile": "M3: Insecure Communication",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05g-Testing-Network-Communication.md#testing-custom-certificate-stores-and-certificate-pinning-mstg-network-4",
+        "severity": "INFO"
+      }
+    },
+    "android_tapjacking": {
+      "metadata": {
+        "cwe": "CWE-200: Information Exposure",
+        "description": "This app does not have capabilities to prevent tapjacking attacks.",
+        "masvs": "MSTG-PLATFORM-9",
+        "owasp-mobile": "M1: Improper Platform Usage",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05h-Testing-Platform-Interaction.md#testing-for-overlay-attacks-mstg-platform-9",
+        "severity": "INFO"
+      }
+    },
+    "android_task_hijacking2": {
+      "files": [
+        {
+          "file_path": "/src/redtrace-app/app/src/main/AndroidManifest.xml",
+          "match_lines": [
+            1,
+            1
+          ],
+          "match_position": [
+            1,
+            1
+          ],
+          "match_string": "Activity exported, targetSdk<29 and launchMode != singleInstance or taskAffinity is not empty"
+        }
+      ],
+      "metadata": {
+        "cwe": "cwe-1021",
+        "description": "Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a malicious activity on top of the activity stack of the vulnerable application. This makes the application an easy target for phishing attacks. The vulnerability can be remediated by setting the launch mode attribute to \"singleInstance\" and by setting an empty taskAffinity (taskAffinity=\"\"). You can also update the target SDK version (26) of the app to 29 or higher to fix this issue at platform level.",
+        "masvs": "platform-1",
+        "owasp-mobile": "m1",
+        "reference": "https://github.com/OWASP/owasp-mastg/blob/master/Document/0x05a-Platform-Overview.md",
+        "severity": "ERROR"
+      }
+    },
+    "hardcoded_api_key": {
+      "files": [
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/debug/java/com/redtrace/app/feature/analytics/AnalyticsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            98
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.analytics.AnalyticsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/debug/java/com/redtrace/app/feature/analytics/AnalyticsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            98
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.analytics.AnalyticsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/debug/java/com/redtrace/app/feature/home/HomeViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            88
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.home.HomeViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/debug/java/com/redtrace/app/feature/home/HomeViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            88
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.home.HomeViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/debug/java/com/redtrace/app/feature/profile/ProfileViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            94
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.profile.ProfileViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/debug/java/com/redtrace/app/feature/profile/ProfileViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            94
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.profile.ProfileViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/debug/java/com/redtrace/app/feature/settings/SettingsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            96
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.settings.SettingsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/debug/java/com/redtrace/app/feature/settings/SettingsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            96
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.settings.SettingsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/release/java/com/redtrace/app/feature/analytics/AnalyticsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            98
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.analytics.AnalyticsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/release/java/com/redtrace/app/feature/analytics/AnalyticsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            98
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.analytics.AnalyticsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/release/java/com/redtrace/app/feature/home/HomeViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            88
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.home.HomeViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/release/java/com/redtrace/app/feature/home/HomeViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            88
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.home.HomeViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/release/java/com/redtrace/app/feature/profile/ProfileViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            94
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.profile.ProfileViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/release/java/com/redtrace/app/feature/profile/ProfileViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            94
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.profile.ProfileViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/release/java/com/redtrace/app/feature/settings/SettingsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            96
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.settings.SettingsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/generated/ksp/release/java/com/redtrace/app/feature/settings/SettingsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            96
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.settings.SettingsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/debug/backups/java/byRounds/2/com/redtrace/app/feature/analytics/AnalyticsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            98
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.analytics.AnalyticsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/debug/backups/java/byRounds/2/com/redtrace/app/feature/analytics/AnalyticsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            98
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.analytics.AnalyticsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/debug/backups/java/byRounds/2/com/redtrace/app/feature/home/HomeViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            88
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.home.HomeViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/debug/backups/java/byRounds/2/com/redtrace/app/feature/home/HomeViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            88
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.home.HomeViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/debug/backups/java/byRounds/2/com/redtrace/app/feature/profile/ProfileViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            94
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.profile.ProfileViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/debug/backups/java/byRounds/2/com/redtrace/app/feature/profile/ProfileViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            94
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.profile.ProfileViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/debug/backups/java/byRounds/2/com/redtrace/app/feature/settings/SettingsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            96
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.settings.SettingsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/debug/backups/java/byRounds/2/com/redtrace/app/feature/settings/SettingsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            96
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.settings.SettingsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/release/backups/java/byRounds/2/com/redtrace/app/feature/analytics/AnalyticsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            98
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.analytics.AnalyticsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/release/backups/java/byRounds/2/com/redtrace/app/feature/analytics/AnalyticsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            98
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.analytics.AnalyticsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/release/backups/java/byRounds/2/com/redtrace/app/feature/home/HomeViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            88
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.home.HomeViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/release/backups/java/byRounds/2/com/redtrace/app/feature/home/HomeViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            88
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.home.HomeViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/release/backups/java/byRounds/2/com/redtrace/app/feature/profile/ProfileViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            94
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.profile.ProfileViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/release/backups/java/byRounds/2/com/redtrace/app/feature/profile/ProfileViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            94
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.profile.ProfileViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/release/backups/java/byRounds/2/com/redtrace/app/feature/settings/SettingsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            96
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.settings.SettingsViewModel\";"
+        },
+        {
+          "file_path": "/src/redtrace-app/app/build/kspCaches/release/backups/java/byRounds/2/com/redtrace/app/feature/settings/SettingsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            3,
+            96
+          ],
+          "match_string": "  public static String lazyClassKeyName = \"com.redtrace.app.feature.settings.SettingsViewModel\";"
+        }
+      ],
+      "metadata": {
+        "cwe": "CWE-798: Use of Hard-coded Credentials",
+        "description": "A hardcoded Key is identified.",
+        "masvs": "MSTG-STORAGE-14",
+        "owasp-mobile": "M9: Reverse Engineering",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05d-Testing-Data-Storage.md#storing-a-key---example",
+        "severity": "WARNING"
+      }
+    }
+  }
+}

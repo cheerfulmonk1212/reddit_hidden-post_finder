@@ -1,0 +1,21 @@
+# Normalize text files to LF across Windows, macOS, Linux, and CI
+* text=auto eol=lf
+
+# Shell scripts must always stay LF (prevents /usr/bin/env 'sh\r' errors on Linux/CI)
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Windows batch scripts use CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets
+*.jar binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.apk binary
+*.aab binary
+*.jks binary
+*.keystore binary
